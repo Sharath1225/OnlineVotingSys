@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ election.title }}</h2>
+<p>Status: {{ election.status }}</p>
+
+<h3>Positions & Candidates</h3>
+{% for pos in election.positions %}
+  <div class="card">
+    <strong>{{ pos.title }}</strong>
+    <ul>
+      {% for c in pos.candidates %}<li>{{ c.name }}{% if c.bio %} — {{ c.bio }}{% endif %}</li>{% endfor %}
+    </ul>
+    <form method="post" action="{{ url_for('add_candidate', pid=pos.id) }}">
+      <input name="name" placeholder="Candidate name" required>
+      <input name="bio" placeholder="Bio">
+      <button type="submit">Add candidate</button>
+    </form>
+  </div>
+{% endfor %}
+
+<h3>Add Position</h3>
+<form method="post" action="{{ url_for('add_position', eid=election.id) }}">
+  <input name="title" placeholder="Position title" required>
+  <button type="submit">Add position</button>
+</form>
+{% endblock %}

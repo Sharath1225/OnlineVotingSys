@@ -1,0 +1,257 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Voting System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body class="landing">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="landing-nav">
+    <div class="logo">
+      <span class="logo-mark">✓</span>
+      <span class="logo-text">VoteSecure</span>
+    </div>
+    <nav class="landing-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="{{ login_url }}" class="nav-cta">Voter Login</a>
+    </nav>
+  </header>
+
+  <main class="landing-main">
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">College Election Portal</span>
+        <h1>Secure, Simple, <span class="grad-text">Digital Voting.</span></h1>
+        <p class="hero-sub">
+          Cast your vote from anywhere. Every ballot is verified, anonymous,
+          and counted instantly.
+        </p>
+        <div class="hero-actions">
+          <a href="{{ login_url }}" class="btn btn-primary btn-lg">Voter Login →</a>
+          <a href="{{ admin_url }}" class="btn btn-ghost btn-lg">Admin Login</a>
+        </div>
+        <p class="hero-note">Voter accounts are created by the election admin.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="ballot-tilt" data-tilt>
+          <div class="ballot-card">
+            <div class="ballot-head">
+              <span class="ballot-dot"></span><span class="ballot-dot"></span><span class="ballot-dot"></span>
+            </div>
+            <div class="ballot-row"><span class="ballot-box filled"></span><span class="ballot-line"></span></div>
+            <div class="ballot-row"><span class="ballot-box"></span><span class="ballot-line short"></span></div>
+            <div class="ballot-row"><span class="ballot-box"></span><span class="ballot-line"></span></div>
+            <div class="ballot-footer"><span class="ballot-tick">✓</span><span>Vote recorded</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2 class="section-title" data-reveal>Why VoteSecure</h2>
+      <div class="feature-grid" data-stagger>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Anonymous Ballots</h3>
+          <p>Your vote is stored with a random token — never linked to your identity.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <h3>One Vote Per Voter</h3>
+          <p>Enforced at the database level. No double voting, ever.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Results</h3>
+          <p>Tallies are calculated live — results appear the moment polls close.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Verified Voters</h3>
+          <p>Only voters added by the admin — using Aadhar &amp; Voter ID — can log in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <h2 class="section-title" data-reveal>How it works</h2>
+      <div class="steps" data-stagger>
+        <div class="step">
+          <span class="step-num">1</span>
+          <h4>Get your credentials</h4>
+          <p>The election admin creates your voter account with your Aadhar No. and Voter ID.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h4>Validate &amp; log in</h4>
+          <p>Enter Aadhar No. and password. Verify, then enter the dashboard.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h4>Cast your vote</h4>
+          <p>Pick one candidate per position while polls are open.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <h4>See the results</h4>
+          <p>Results are published the moment the election closes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" data-reveal>
+      <h2>Ready to vote?</h2>
+      <p>Log in with the credentials your admin gave you.</p>
+      <a href="{{ login_url }}" class="btn btn-primary btn-lg">Voter Login →</a>
+    </section>
+
+  </main>
+
+  <footer class="landing-footer">
+    <p>© 2025 VoteSecure · College Project</p>
+  </footer>
+
+  <script>
+    // 1. REVEAL — pure IO + CSS. Always works.
+    (function () {
+      document.querySelectorAll('[data-stagger]').forEach(function (group) {
+        Array.prototype.forEach.call(group.children, function (el, i) {
+          el.style.setProperty('--i', i);
+        });
+      });
+
+      var revealTargets = document.querySelectorAll('[data-reveal], [data-stagger] > *');
+
+      function reveal(el) {
+        el.classList.add('reveal-in');
+      }
+      function revealAll() {
+        revealTargets.forEach(reveal);
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        revealAll();
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              reveal(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        revealTargets.forEach(function (el) { observer.observe(el); });
+        setTimeout(revealAll, 1200);
+      }
+
+      function animateCounter(el) {
+        var target = parseFloat(el.dataset.count);
+        if (isNaN(target)) return;
+        var start = performance.now();
+        var duration = 1600;
+        function tick(now) {
+          var p = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(target * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      var counters = document.querySelectorAll('[data-count]');
+      if ('IntersectionObserver' in window) {
+        var cObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              cObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.35 });
+        counters.forEach(function (el) { cObs.observe(el); });
+      } else {
+        counters.forEach(animateCounter);
+      }
+    })();
+
+    // 2. EXTRAS — motion.dev. Optional.
+    (async function () {
+      try {
+        const { animate } = await import("https://cdn.jsdelivr.net/npm/motion@11/+esm");
+        console.log('[VoteSecure] Motion extras loaded.');
+
+        const progress = document.querySelector('.scroll-progress');
+        if (progress) {
+          const update = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            const pct = max > 0 ? (doc.scrollTop || document.body.scrollTop) / max : 0;
+            progress.style.transform = 'scaleX(' + pct + ')';
+          };
+          window.addEventListener('scroll', update, { passive: true });
+          update();
+        }
+
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        const tilt = document.querySelector('[data-tilt]');
+        if (tilt && canHover) {
+          document.addEventListener('mousemove', (e) => {
+            const rect = tilt.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / rect.width;
+            const dy = (e.clientY - cy) / rect.height;
+            animate(tilt, { rotateY: dx * 12, rotateX: -dy * 12 }, {
+              type: 'spring', stiffness: 150, damping: 20
+            });
+          });
+        }
+
+        if (canHover) {
+          document.querySelectorAll('.feature-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+              const rect = card.getBoundingClientRect();
+              const dx = (e.clientX - (rect.left + rect.width / 2)) / rect.width;
+              const dy = (e.clientY - (rect.top + rect.height / 2)) / rect.height;
+              animate(card, { x: dx * 6, y: dy * 6 }, {
+                type: 'spring', stiffness: 200, damping: 20
+              });
+            });
+            card.addEventListener('mouseleave', () => {
+              animate(card, { x: 0, y: 0 }, {
+                type: 'spring', stiffness: 200, damping: 20
+              });
+            });
+          });
+        }
+
+        document.querySelectorAll('.landing-links a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch (err) {
+        console.warn('[VoteSecure] Motion extras failed (reveal still works):', err.message);
+      }
+    })();
+  </script>
+
+</body>
+</html>

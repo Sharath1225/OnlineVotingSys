@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Results — {{ election.title }}</h2>
+<p>Status: {{ election.status }}</p>
+{% for pos, rows in tallies %}
+  <h3>{{ pos.title }}</h3>
+  <table>
+    <tr><th>Candidate</th><th>Votes</th></tr>
+    {% for c, count in rows %}
+      <tr><td>{{ c.name }}</td><td>{{ count }}</td></tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>No positions in this election.</p>
+{% endfor %}
+{% endblock %}

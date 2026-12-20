@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<div class="admin-header">
+  <h2>Admin Dashboard</h2>
+  <p class="hint">Signed in as {{ current_user.name }} ({{ current_user.email }})</p>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat-num">{{ stats.voters }}</span>
+    <span class="stat-label">Voters</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ stats.elections }}</span>
+    <span class="stat-label">Elections</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ stats.open }}</span>
+    <span class="stat-label">Open now</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">{{ stats.closed }}</span>
+    <span class="stat-label">Closed</span>
+  </div>
+</div>
+
+<section class="panel">
+  <h3>Add Voter</h3>
+  <p class="hint">Enter the voter's details and a temporary password to share with them.</p>
+  <form method="post" action="{{ url_for('create_voter') }}" class="inline-form">
+    <input name="name" placeholder="Full name" required>
+    <input name="aadhar_no" placeholder="Aadhar No. (12 digits)" pattern="\d{12}"
+           maxlength="12" required>
+    <input name="voter_id" placeholder="Voter ID (e.g. ABC1234567)" required>
+    <input name="password" type="text" placeholder="Temporary password" required>
+    <button type="submit">Add voter</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h3>Voters ({{ voters|length }})</h3>
+  {% if voters %}
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Voter ID</th>
+      <th>Aadhar No.</th>
+      <th></th>
+    </tr>
+    {% for v in voters %}
+    <tr>
+      <td>{{ v.name }}</td>
+      <td>{{ v.voter_id }}</td>
+      <td>{{ v.aadhar_no }}</td>
+      <td class="right">
+        <form method="post" action="{{ url_for('delete_voter', uid=v.id) }}"
+              onsubmit="return confirm('Remove voter {{ v.voter_id }}?');">
+          <button type="submit" class="danger">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="hint">No voters yet. Add the first one above.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h3>Elections ({{ elections|length }})</h3>
+
+  <form method="post" action="{{ url_for('create_election') }}" class="inline-form">
+    <input name="title" placeholder="Title" required>
+    <input name="description" placeholder="Description">
+    <label>Start <input name="start_at" type="datetime-local" required></label>
+    <label>End <input name="end_at" type="datetime-local" required></label>
+    <button type="submit">Create election</button>
+  </form>
+
+  {% if elections %}
+  <table class="elections-table">
+    <tr>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Window</th>
+      <th></th>
+    </tr>
+    {% for e in elections %}
+    <tr>
+      <td>{{ e.title }}</td>
+      <td><span class="badge {{ e.status }}">{{ e.status }}</span></td>
+      <td class="hint">
+        {{ e.start_at.strftime('%Y-%m-%d %H:%M') }} → {{ e.end_at.strftime('%Y-%m-%d %H:%M') }}
+      </td>
+      <td class="right">
+        <a class="btn" href="{{ url_for('admin_election', eid=e.id) }}">Manage</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="hint">No elections yet. Create the first one above.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

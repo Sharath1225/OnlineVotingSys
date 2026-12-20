@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ election.title }} — Ballot</h2>
+<p>Select one candidate for each position.</p>
+<form method="post">
+  {% for pos in election.positions %}
+    <fieldset>
+      <legend>{{ pos.title }}</legend>
+      {% for c in pos.candidates %}
+        <label class="radio">
+          <input type="radio" name="position_{{ pos.id }}" value="{{ c.id }}" required>
+          {{ c.name }}{% if c.bio %} — <small>{{ c.bio }}</small>{% endif %}
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% endfor %}
+  <button type="submit">Cast vote</button>
+</form>
+{% endblock %}

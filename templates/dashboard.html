@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ current_user.name }}</h2>
+<p class="hint">Voter ID: {{ current_user.voter_id }}</p>
+<h3>Elections</h3>
+{% if not elections %}<p>No elections yet.</p>{% endif %}
+{% for e in elections %}
+  <div class="card">
+    <h3>{{ e.title }}</h3>
+    <p>{{ e.description or '' }}</p>
+    <p><strong>Status:</strong> {{ e.status }}
+       ({{ e.start_at.strftime('%Y-%m-%d %H:%M') }} → {{ e.end_at.strftime('%Y-%m-%d %H:%M') }})</p>
+    {% if e.status == 'open' %}
+      <a class="btn" href="{{ url_for('vote', eid=e.id) }}">Vote</a>
+    {% endif %}
+    {% if e.status == 'closed' %}
+      <a class="btn" href="{{ url_for('results', eid=e.id) }}">Results</a>
+    {% endif %}
+  </div>
+{% endfor %}
+{% endblock %}
